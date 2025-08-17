@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم ميراتا - تجربة طعام تراثية أصيلة</title>
+    <meta name="description" content="مطعم ميراتا يقدم أشهى الأطباق العربية التراثية بنكهات أصيلة وجودة عالية في أجواء مميزة">
+    <meta name="keywords" content="مطعم ميراتا, طعام عربي, مأكولات تراثية, كبسة, مندي, مشويات, حلويات شرقية">
+    <meta name="author" content="مطعم ميراتا">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "مطعم ميراتا",
+      "image": "images/merata_logo.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "شارع الملك فهد، حي الملز",
+        "addressLocality": "الرياض",
+        "addressRegion": "منطقة الرياض",
+        "postalCode": "12345",
+        "addressCountry": "SA"
+      },
+      "telephone": "+966501234567",
+      "servesCuisine": ["عربي", "شرقي", "تراثي"],
+      "priceRange": "$$",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "10:00",
+        "closes": "23:00"
+      }
+    }
+    </script>
+    
+    <link rel="stylesheet" href="css/enhanced_style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/merata_logo.png">
+</head>
+<body>
+    <!-- شريط العروض -->
+    <div class="promo-bar">
+        🎉 عرض خاص: خصم 20% على الطلبات أكثر من 100 ريال | توصيل مجاني للطلبات أكثر من 150 ريال 🚚
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <!-- الشعار -->
+            <div class="logo-ar">
+                <img src="images/merata_logo.png" alt="شعار مطعم ميراتا" class="logo-icon">
+                <span class="logo-name">ميراتا</span>
+                <span class="logo-sub">تراث الطعم الأصيل</span>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#starters">المقبلات</a></li>
+                    <li><a href="#main-dishes">الأطباق الرئيسية</a></li>
+                    <li><a href="#grills">المشويات</a></li>
+                    <li><a href="#desserts">الحلويات</a></li>
+                    <li><a href="#drinks">المشروبات</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <h1>مرحباً بكم في مطعم ميراتا</h1>
+            <p>استمتعوا بأشهى الأطباق العربية التراثية المحضرة بعناية فائقة وحب، حيث يلتقي التراث الأصيل بالطعم المميز في أجواء دافئة ومضيافة</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <!-- نظام البحث -->
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="ابحث عن طبقك المفضل..." id="searchInput">
+            <i class="fas fa-search search-icon"></i>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">جميع الأطباق</button>
+            <button class="filter-btn" data-filter="starters">المقبلات</button>
+            <button class="filter-btn" data-filter="main-dishes">الأطباق الرئيسية</button>
+            <button class="filter-btn" data-filter="grills">المشويات</button>
+            <button class="filter-btn" data-filter="desserts">الحلويات</button>
+            <button class="filter-btn" data-filter="drinks">المشروبات</button>
+        </div>
+
+        <!-- المقبلات -->
+        <section id="starters" class="menu-section">
+            <div class="section-header">
+                <h2>المقبلات الشهية</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="menu-items"></div>
+        </section>
+
+        <!-- الأطباق الرئيسية -->
+        <section id="main-dishes" class="menu-section">
+            <div class="section-header">
+                <h2>الأطباق الرئيسية</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="menu-items"></div>
+        </section>
+
+        <!-- المشويات -->
+        <section id="grills" class="menu-section">
+            <div class="section-header">
+                <h2>المشويات المميزة</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="menu-items"></div>
+        </section>
+
+        <!-- الحلويات -->
+        <section id="desserts" class="menu-section">
+            <div class="section-header">
+                <h2>الحلويات الشرقية</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="menu-items"></div>
+        </section>
+
+        <!-- المشروبات -->
+        <section id="drinks" class="menu-section">
+            <div class="section-header">
+                <h2>المشروبات الطازجة</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="menu-items"></div>
+        </section>
+
+        <!-- الأطباق الأكثر طلباً -->
+        <section class="popular-section">
+            <div class="section-header">
+                <h2>الأطباق الأكثر طلباً</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="popular-items"></div>
+        </section>
+
+        <!-- خدماتنا المميزة -->
+        <section class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>خدماتنا المميزة</h2>
+                    <div class="divider"></div>
+                    <p>نقدم لكم أفضل الخدمات لضمان تجربة طعام استثنائية</p>
+                </div>
+                <div class="service-icons">
+                    <div class="service-icon">
+                        <img src="images/icon_menu.png" alt="قائمة الطعام">
+                        <h3>قائمة متنوعة</h3>
+                        <p>أطباق عربية أصيلة ومتنوعة تناسب جميع الأذواق</p>
+                    </div>
+                    <div class="service-icon">
+                        <img src="images/icon_delivery.png" alt="خدمة التوصيل">
+                        <h3>توصيل سريع</h3>
+                        <p>خدمة توصيل سريعة وموثوقة إلى باب منزلك</p>
+                    </div>
+                    <div class="service-icon">
+                        <img src="images/icon_reservation.png" alt="حجز الطاولات">
+                        <h3>حجز الطاولات</h3>
+                        <p>احجز طاولتك مسبقاً واستمتع بأجواء مميزة</p>
+                    </div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#reservationForm" class="cta-btn primary">
+                        <i class="fas fa-calendar-check"></i>
+                        احجز الآن
+                    </a>
+                    <a href="tel:+966501234567" class="cta-btn secondary">
+                        <i class="fas fa-phone"></i>
+                        اتصل بنا
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- نظام الحجز -->
+        <section class="reservation-section">
+            <div class="container">
+                <div class="reservation-container">
+                    <div class="section-header">
+                        <h2>احجز طاولتك الآن</h2>
+                        <div class="divider"></div>
+                        <p>استمتع بتجربة طعام لا تُنسى في أجواء مميزة</p>
+                    </div>
+                    <form class="reservation-form" id="reservationForm">
+                        <div class="form-group">
+                            <label for="customerName">الاسم الكامل</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">رقم الهاتف</label>
+                            <input type="tel" id="customerPhone" name="customerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reservationDate">تاريخ الحجز</label>
+                            <input type="date" id="reservationDate" name="reservationDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reservationTime">وقت الحجز</label>
+                            <select id="reservationTime" name="reservationTime" required>
+                                <option value="">اختر الوقت</option>
+                                <option value="10:00">10:00 صباحاً</option>
+                                <option value="11:00">11:00 صباحاً</option>
+                                <option value="12:00">12:00 ظهراً</option>
+                                <option value="13:00">01:00 ظهراً</option>
+                                <option value="14:00">02:00 ظهراً</option>
+                                <option value="15:00">03:00 عصراً</option>
+                                <option value="16:00">04:00 عصراً</option>
+                                <option value="17:00">05:00 عصراً</option>
+                                <option value="18:00">06:00 مساءً</option>
+                                <option value="19:00">07:00 مساءً</option>
+                                <option value="20:00">08:00 مساءً</option>
+                                <option value="21:00">09:00 مساءً</option>
+                                <option value="22:00">10:00 مساءً</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestCount">عدد الأشخاص</label>
+                            <select id="guestCount" name="guestCount" required>
+                                <option value="">اختر العدد</option>
+                                <option value="1">شخص واحد</option>
+                                <option value="2">شخصين</option>
+                                <option value="3">3 أشخاص</option>
+                                <option value="4">4 أشخاص</option>
+                                <option value="5">5 أشخاص</option>
+                                <option value="6">6 أشخاص</option>
+                                <option value="7">7 أشخاص</option>
+                                <option value="8">8 أشخاص</option>
+                                <option value="more">أكثر من 8</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerEmail">البريد الإلكتروني (اختياري)</label>
+                            <input type="email" id="customerEmail" name="customerEmail">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="specialRequests">طلبات خاصة (اختياري)</label>
+                            <textarea id="specialRequests" name="specialRequests" placeholder="أي طلبات خاصة أو ملاحظات..."></textarea>
+                        </div>
+                        <button type="submit" class="reservation-btn">
+                            <i class="fas fa-calendar-check"></i> تأكيد الحجز
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- معرض الصور -->
+        <section class="gallery-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>معرض صور المطعم</h2>
+                    <div class="divider"></div>
+                    <p>استمتع بمشاهدة أجواء المطعم وأشهى أطباقنا</p>
+                </div>
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- سيتم ملء الصور بواسطة JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- خريطة الموقع -->
+        <section class="location-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>موقعنا على الخريطة</h2>
+                    <div class="divider"></div>
+                    <p>شارع الملك فهد، حي الملز، الرياض</p>
+                </div>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div>
+                            <i class="fas fa-map-marker-alt" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <br>
+                            انقر هنا لفتح الخريطة التفاعلية
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- التقييمات -->
+        <section class="reviews-section">
+            <div class="section-header">
+                <h2>آراء عملائنا الكرام</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="reviews-container"></div>
+            <button id="add-review-btn" class="btn-primary">
+                <i class="fas fa-plus"></i> أضف تقييمك
+            </button>
+        </section>
+    </main>
+
+    <!-- عربة التسوق -->
+    <div class="cart-container" id="cartContainer">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> سلة الطلبات</h3>
+            <button class="cart-close" id="cartClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                <p>سلة الطلبات فارغة</p>
+                <p>أضف بعض الأطباق الشهية!</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span id="cartTotal">0 ر.س</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i> إتمام الطلب
+            </button>
+        </div>
+    </div>
+
+    <!-- زر فتح عربة التسوق -->
+    <button class="cart-toggle" id="cartToggle">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount" style="display: none;">0</span>
+    </button>
+
+    <!-- مودال معرض الصور -->
+    <div class="gallery-modal" id="galleryModal">
+        <div class="gallery-modal-content">
+            <button class="gallery-modal-close" id="galleryModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="galleryModalImage" src="" alt="">
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-logo">
+                <img src="images/merata_logo.png" alt="مطعم ميراتا">
+                <h3>مطعم ميراتا</h3>
+                <p>حيث يلتقي التراث الأصيل بالطعم المميز</p>
+            </div>
+            
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>معلومات التواصل</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> شارع الملك فهد، حي الملز، الرياض</p>
+                        <p><i class="fas fa-phone"></i> <a href="tel:+966501234567">+966 50 123 4567</a></p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:info@merata.sa">info@merata.sa</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>أوقات العمل</h4>
+                    <div class="working-hours">
+                        <p><i class="fas fa-clock"></i> السبت - الخميس: 10:00 ص - 11:00 م</p>
+                        <p><i class="fas fa-clock"></i> الجمعة: 2:00 م - 11:00 م</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-snapchat"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2024</span> مطعم ميراتا. جميع الحقوق محفوظة.</p>
+                <p>تم التطوير بعناية فائقة لتقديم أفضل تجربة طعام</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر الواتساب -->
+    <a href="https://wa.me/966501234567?text=مرحباً، أود الاستفسار عن قائمة الطعام والأسعار" class="whatsapp-btn" target="_blank" aria-label="تواصل عبر الواتساب">
+        <i class="fab fa-whatsapp"></i>
+        تواصل معنا
+    </a>
+
+    <script src="js/enhanced_main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
+
